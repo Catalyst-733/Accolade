@@ -1,15 +1,7 @@
-# Accolade: design
+# Accolade: design notes
 
-Look: the Figma file "Accolade, automatic tab groups".
-
-**Shown to the user and approved on 2026-12-25:** the popup, the icon and the
-name; topics from an editable list; unlisted sites get a group once two of their
-tabs are open; automatic from the start; tabs already open wait for the button,
-which can be undone; groups fold after 15 minutes without use; pinned tabs and
-groups the user made are left alone; nothing leaves the computer.
-
-**Everything else here was decided while building**, including the whole settings
-page.
+How Accolade is meant to behave, and why. The look comes from the Figma file
+"Accolade, automatic tab groups".
 
 ## Why
 
@@ -67,11 +59,20 @@ written to the disk; the settings are, and they name a site once its group was
 renamed or recoloured. The extension's own rules (its content security policy)
 stop it from contacting any website.
 
+## Sorting rules
+
+- A tab belongs to the topic that lists its site, otherwise to a group for the
+  site itself. The most specific entry wins, and "No group" wins a tie.
+- A tab in the group of a site leaves it when it goes to another site.
+- Groups are recognised by id while Chrome is running, and by name after a
+  restart or when they are reopened. The name of a topic always counts. The name
+  of an unlisted site does not, because people name their own groups that way.
+
 ## Screens
 
-- **Popup**: as approved. Header with the tab count and the Automatic switch,
-  one row per group behind a brace, loose tabs, then Settings and the button.
-  On a small screen only the list scrolls.
+- **Popup**: the tab count and the Automatic switch, one row per group behind a
+  brace, loose tabs, then Settings and the button. On a small screen only the
+  list scrolls.
 - **Settings**: the same brace layout. First a sentence, "[site] goes to
   [topic]", which also says where the site goes now. Then the topics with their
   sites, name and colour, the "No group" list, when a group starts, when it
@@ -87,6 +88,30 @@ one more saved copy of each group is left behind each day; with "Continue where
 you left off" there is only ever one. Closing the last tab of a group by hand
 brings up Chrome's own question. The README tells the user which settings to
 change. (Measured in Chromium 159.)
+
+## How Chrome behaves
+
+Good to know before changing anything, also measured in Chromium 159:
+
+- Chrome refuses changes to the strip while a tab is being dragged, so Accolade
+  tries again until it can finish.
+- A link opened from a grouped tab is created already inside that group.
+- `tabs.group` fails for the whole batch if one tab is gone, and gathers the tabs
+  at the place of the first one.
+- Folding the group with the active tab hides that tab, so Accolade never does.
+  Putting the active tab in a folded group unfolds it.
+- A tab joins a group at the nearest edge: from the left it becomes the first,
+  from the right the last. Moving a tab into the middle of a group makes it join.
+- A tab gets another id when it is put to sleep (`onReplaced`). A group that moves
+  to another window keeps its id.
+- When the extension is switched off and on again, its worker runs but gets no
+  event for it.
+- Nothing says that a tab was reopened, but in `onCreated` it already has its
+  address and has no opener. A new tab has no address yet, a copy has an opener.
+- A group is always created without a name. A reopened one gets its whole name
+  within milliseconds, a typed one letter by letter.
+- A split view survives being grouped, ungrouped or moved with its group. Moving
+  one of its tabs, both, or a tab in between ends it.
 
 ## Ways considered for deciding a topic
 
@@ -104,12 +129,17 @@ change. (Measured in Chromium 159.)
 Syncing between computers, closing or suspending tabs, saved sessions,
 browsers other than Chrome.
 
-## Decided by the builder
+## How it is built
 
 Plain JavaScript modules, no build step, so the folder can be loaded into
-Chrome as it is. Logic that needs no browser lives in `lib/` and is tested
-with Node; everything else is tested in a real Chromium. `tests/reopen/` is a
-tiny second extension that only the tests use, to press Ctrl+Shift+T.
+Chrome as it is. The rules in `lib/` decide where tabs go and need no browser.
+One background worker listens to Chrome, asks the rules, and makes the changes
+one at a time. The popup and the settings page only talk to the worker or to the
+saved settings.
+
+The rules are tested with Node, almost everything else in a real Chromium.
+`tests/reopen/` is a tiny second extension that only the tests use, to press
+Ctrl+Shift+T.
 
 ## Working on it
 
