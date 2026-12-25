@@ -2,6 +2,8 @@
 
 Sorts your Chrome tabs into groups by topic, by itself.
 
+![A Chrome window with 23 mixed tabs. One click on Accolade's button sorts them into the groups Code, Video, Study, Shopping and Travel. Two new tabs then move to their group by themselves, and the groups fold up again when they are not used.](docs/demo.gif)
+
 ## Install
 
 1. On this page, press **Code**, then **Download ZIP**. Unzip it into a folder that can stay where it is, because Chrome reads the extension from there every time it starts.
