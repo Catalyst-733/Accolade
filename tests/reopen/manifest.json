@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "Reopens closed tabs, for the tests",
+  "version": "1",
+  "permissions": ["sessions"],
+  "background": { "service_worker": "worker.js" }
+}

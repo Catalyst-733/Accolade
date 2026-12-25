@@ -1,0 +1,129 @@
+/* Shared by the popup and the settings page. Black, white and grey everywhere;
+   only braces and colour choices have a colour, the colour of the group. */
+
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; src: url(../fonts/alegreya-sans-latin-500.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url(../fonts/alegreya-sans-latin-700.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url(../fonts/alegreya-sans-latin-800.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; src: url(../fonts/alegreya-sans-latin-ext-500.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url(../fonts/alegreya-sans-latin-ext-700.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url(../fonts/alegreya-sans-latin-ext-800.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #000;
+  --soft: #5c5c5c;
+  --fill: #f1f1f1;
+  --hover: #f7f7f7;
+  --line: #dedede;
+  --plate: #f1f1f1;
+  --off: #8a8a8a;
+  /* The colours Chrome 159 gives its groups, measured in the tab strip. */
+  --grey: #5f6369;
+  --blue: #436bd7;
+  --red: #db1b2b;
+  --yellow: #ffd036;
+  --green: #188129;
+  --pink: #c809a8;
+  --purple: #9d39f3;
+  --cyan: #007b83;
+  --orange: #ff9436;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #202124;
+    --ink: #fff;
+    --soft: #b4b6ba;
+    --fill: #303134;
+    --hover: #292a2d;
+    --line: #3c3d41;
+    --plate: #e8eaed;
+    --grey: #dfe2e9;
+    --blue: #a8bcff;
+    --red: #ff928b;
+    --yellow: #ffdd7a;
+    --green: #87eb84;
+    --pink: #ff96de;
+    --purple: #cb93ff;
+    --cyan: #88e3eb;
+    --orange: #ffb379;
+  }
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 15.5px/20px "Alegreya Sans", system-ui, sans-serif;
+}
+
+h1, h2, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+b { font-weight: 700; }
+.soft { color: var(--soft); }
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled { cursor: default; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* The one big action, and the quieter ones next to it. */
+.main {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 16.5px;
+}
+.quiet {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--fill);
+  font-weight: 700;
+}
+.quiet:hover { background: var(--line); }
+.main:hover { opacity: .85; }
+.main:disabled, .quiet:disabled { opacity: .5; }
+
+input[role="switch"] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--off);
+  cursor: pointer;
+}
+input[role="switch"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--paper);
+  transition: translate .12s;
+}
+input[role="switch"]:checked { background: var(--ink); }
+input[role="switch"]:checked::after { translate: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

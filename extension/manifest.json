@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Accolade",
+  "version": "1.0.0",
+  "description": "Groups your tabs by topic, automatically.",
+  "minimum_chrome_version": "123",
+  "icons": {
+    "16": "icons/on-16.png",
+    "32": "icons/on-32.png",
+    "48": "icons/on-48.png",
+    "128": "icons/on-128.png"
+  },
+  "action": {
+    "default_title": "Accolade",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/on-16.png",
+      "32": "icons/on-32.png",
+      "48": "icons/on-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/worker.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "settings/settings.html",
+    "open_in_tab": true
+  },
+  "permissions": ["tabs", "tabGroups", "storage", "alarms", "favicon"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'"
+  }
+}

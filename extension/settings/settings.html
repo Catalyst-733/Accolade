@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Accolade settings</title>
+  <link rel="icon" href="../icons/on.svg">
+  <link rel="stylesheet" href="../lib/theme.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main>
+    <header class="line">
+      <img src="../icons/on.svg" width="44" height="44" alt="">
+      <h1>Settings</h1>
+    </header>
+
+    <form id="put" class="line" novalidate>
+      <div class="rest">
+        <p class="sentence">
+          <input id="site" aria-label="Site" placeholder="example.org" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <span>goes to</span>
+          <select id="topic" aria-label="Topic"></select>
+          <button class="main">Save</button>
+        </p>
+        <p id="hint" class="soft" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div id="topics"></div>
+    <div class="line">
+      <div class="rest"><button id="new" class="quiet">Add a topic</button></div>
+    </div>
+
+    <div id="never"></div>
+
+    <section class="line" aria-label="When">
+      <h2 class="soft">When</h2>
+      <div class="rest">
+        <p class="sentence">
+          <span>Start a group at</span>
+          <select id="min" aria-label="Tabs needed to start a group"></select>
+          <span>tabs</span>
+        </p>
+        <p class="sentence">
+          <span>Fold groups</span>
+          <select id="fold" aria-label="Fold groups"></select>
+        </p>
+      </div>
+    </section>
+
+    <footer class="line">
+      <div class="rest">
+        <button id="restore" class="quiet">Restore the original topics</button>
+        <p class="soft">Accolade never sends your tabs or settings anywhere.</p>
+      </div>
+    </footer>
+  </main>
+  <div id="bar" class="empty">
+    <span id="said" role="status"></span>
+    <button id="undo" class="quiet" hidden>Undo</button>
+  </div>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>
